@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 深渊探险 - AI挑战</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 深渊探险</h1>
+            <p class="subtitle">Roguelike地牢探险 - AI挑战</p>
+        </header>
+
+        <div class="game-controls">
+            <button id="start-btn" class="btn btn-primary">
+                <i class="fas fa-play"></i> 开始新游戏
+            </button>
+            <button id="ai-btn" class="btn btn-success">
+                <i class="fas fa-robot"></i> AI自动探索
+            </button>
+            <button id="ai-10-btn" class="btn btn-success">
+                <i class="fas fa-forward"></i> AI走10步
+            </button>
+        </div>
+
+        <div class="game-area">
+            <div class="game-info-panel">
+                <div class="game-status">
+                    <div class="status-item">
+                        <span class="label">关卡</span>
+                        <span id="level-display" class="value">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">回合</span>
+                        <span id="turn-display" class="value">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">得分</span>
+                        <span id="score-display" class="value">-</span>
+                    </div>
+                </div>
+
+                <div class="player-stats">
+                    <div class="stat-row">
+                        <span class="stat-icon">❤️</span>
+                        <span class="stat-label">体力</span>
+                        <div class="stat-bar">
+                            <div id="health-bar" class="stat-fill health"></div>
+                        </div>
+                        <span id="health-text" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-icon">💰</span>
+                        <span class="stat-label">金币</span>
+                        <span id="gold-text" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-icon">🗝️</span>
+                        <span class="stat-label">钥匙</span>
+                        <span id="keys-text" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-icon">⚔️</span>
+                        <span class="stat-label">攻击</span>
+                        <span id="attack-text" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-icon">🛡️</span>
+                        <span class="stat-label">防御</span>
+                        <span id="defense-text" class="stat-value">-</span>
+                    </div>
+                </div>
+
+                <div class="inventory-section">
+                    <h4>🎒 背包</h4>
+                    <div id="inventory" class="inventory-grid"></div>
+                </div>
+
+                <div class="explore-section">
+                    <span class="stat-icon">🗺️</span>
+                    <span class="stat-label">探索</span>
+                    <div class="stat-bar">
+                        <div id="explore-bar" class="stat-fill explore"></div>
+                    </div>
+                    <span id="explore-text" class="stat-value">-</span>
+                </div>
+            </div>
+
+            <div class="game-board-section">
+                <div class="board-header">
+                    <h3 id="level-name">等待开始...</h3>
+                    <div class="difficulty-badge" id="difficulty-badge"></div>
+                </div>
+                
+                <div class="board-container">
+                    <div id="game-board" class="game-board">
+                        <!-- 游戏地图将在这里生成 -->
+                        <div class="waiting-message">
+                            <p>点击"开始新游戏"开始冒险</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="board-legend">
+                    <div class="legend-item"><span class="legend-icon">👤</span> 玩家</div>
+                    <div class="legend-item"><span class="legend-icon">🚪</span> 出口</div>
+                    <div class="legend-item"><span class="legend-icon">🧪</span> 药水</div>
+                    <div class="legend-item"><span class="legend-icon">💰</span> 金币</div>
+                    <div class="legend-item"><span class="legend-icon">💎</span> 钻石</div>
+                    <div class="legend-item"><span class="legend-icon">⬇️</span> 陷阱</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ai-thinking-section">
+            <h3><i class="fas fa-brain"></i> AI思考</h3>
+            <div id="ai-thinking" class="ai-thinking-box">
+                等待AI决策...
+            </div>
+        </div>
+
+        <div class="game-log">
+            <h3><i class="fas fa-history"></i> 历史记录</h3>
+            <div id="log-content" class="log-content">
+                <div class="log-entry system">等待游戏开始...</div>
+            </div>
+        </div>
+
+        <div class="game-over-modal" id="game-over-modal">
+            <div class="modal-content">
+                <h2 id="game-over-title">游戏结束</h2>
+                <p id="game-over-message"></p>
+                <div class="final-stats">
+                    <div class="stat">
+                        <span class="label">最终关卡</span>
+                        <span id="final-level" class="value">-</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">最终得分</span>
+                        <span id="final-score" class="value">-</span>
+                    </div>
+                </div>
+                <button id="restart-btn" class="btn btn-primary">
+                    <i class="fas fa-redo"></i> 再来一局
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <p>深渊探险 - AI Agent挑战游戏 | <a href="https://github.com/perlinson/abyss-explorer" target="_blank">GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
