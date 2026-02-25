@@ -1,0 +1,557 @@
+/* 深渊探险 - 样式表 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #6c5ce7;
+    --secondary-color: #a29bfe;
+    --danger-color: #ff6b6b;
+    --success-color: #00b894;
+    --warning-color: #fdcb6e;
+    --dark-bg: #1a1a2e;
+    --card-bg: #16213e;
+    --text-color: #eee;
+    --border-color: #0f3460;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: var(--text-color);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 头部 */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+header h1 {
+    font-size: 3rem;
+    background: linear-gradient(90deg, #ff6b6b, #fdcb6e, #00b894);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #aaa;
+    font-weight: 300;
+}
+
+/* 按钮 */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    color: white;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #00b894, #55efc4);
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* 游戏控制 */
+.game-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+/* 游戏区域 */
+.game-area {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+/* 信息面板 */
+.game-info-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.game-status {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-item {
+    text-align: center;
+}
+
+.status-item .label {
+    display: block;
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.status-item .value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+/* 玩家状态 */
+.player-stats {
+    margin-bottom: 20px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.stat-icon {
+    font-size: 1.2rem;
+    width: 30px;
+    text-align: center;
+}
+
+.stat-label {
+    width: 50px;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.stat-bar {
+    flex: 1;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.stat-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.5s ease;
+}
+
+.stat-fill.health {
+    background: linear-gradient(90deg, #ff6b6b, #ee5a5a);
+}
+
+.stat-fill.explore {
+    background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+}
+
+.stat-value {
+    width: 60px;
+    text-align: right;
+    font-weight: 600;
+}
+
+/* 背包 */
+.inventory-section {
+    margin-bottom: 20px;
+}
+
+.inventory-section h4 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: #aaa;
+}
+
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.inventory-item {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.inventory-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+/* 探索进度 */
+.explore-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 游戏棋盘区 */
+.game-board-section {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.board-header h3 {
+    font-size: 1.3rem;
+}
+
+.difficulty-badge {
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #00b894, #55efc4);
+    color: #1a1a2e;
+}
+
+/* 游戏棋盘 */
+.board-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.game-board {
+    display: grid;
+    gap: 3px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.board-cell {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.board-cell.explored {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.board-cell.player {
+    background: rgba(108, 92, 231, 0.3);
+    border: 2px solid var(--primary-color);
+}
+
+.board-cell.exit {
+    background: rgba(0, 184, 148, 0.3);
+    border: 2px solid var(--success-color);
+}
+
+.board-cell.enemy {
+    background: rgba(255, 107, 107, 0.2);
+}
+
+.board-cell.item {
+    background: rgba(253, 203, 110, 0.2);
+}
+
+.board-cell.trap {
+    background: rgba(255, 107, 107, 0.15);
+}
+
+.waiting-message {
+    text-align: center;
+    padding: 100px;
+    color: #888;
+}
+
+/* 图例 */
+.board-legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend-icon {
+    font-size: 1rem;
+}
+
+/* AI思考 */
+.ai-thinking-section {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.ai-thinking-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ai-thinking-box {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 15px 20px;
+    font-size: 1rem;
+    color: var(--warning-color);
+    min-height: 50px;
+    border-left: 3px solid var(--warning-color);
+}
+
+/* 游戏日志 */
+.game-log {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.game-log h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.log-content {
+    max-height: 200px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.log-entry {
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    display: flex;
+    gap: 10px;
+}
+
+.log-entry.system {
+    background: rgba(255, 255, 255, 0.05);
+    color: #888;
+}
+
+.log-entry.move {
+    background: rgba(108, 92, 231, 0.1);
+    border-left: 3px solid var(--primary-color);
+}
+
+.log-entry.combat {
+    background: rgba(255, 107, 107, 0.1);
+    border-left: 3px solid var(--danger-color);
+}
+
+.log-entry.item {
+    background: rgba(253, 203, 110, 0.1);
+    border-left: 3px solid var(--warning-color);
+}
+
+.log-entry.level {
+    background: rgba(0, 184, 148, 0.1);
+    border-left: 3px solid var(--success-color);
+}
+
+.log-entry.trap {
+    background: rgba(255, 107, 107, 0.15);
+    border-left: 3px solid var(--danger-color);
+}
+
+.log-turn {
+    color: #666;
+    font-size: 0.8rem;
+    min-width: 40px;
+}
+
+/* 游戏结束弹窗 */
+.game-over-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.game-over-modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #ff6b6b, #fdcb6e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.modal-content p {
+    font-size: 1.2rem;
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+.final-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.final-stats .stat {
+    text-align: center;
+}
+
+.final-stats .label {
+    display: block;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.final-stats .value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+/* 页脚 */
+footer {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #666;
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+/* 响应式 */
+@media (max-width: 900px) {
+    .game-area {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-info-panel {
+        order: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .board-cell {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    
+    .game-controls {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
